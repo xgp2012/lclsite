@@ -1,0 +1,17 @@
+# Nuxt 构建产物与依赖
+node_modules
+.nuxt
+.output
+.data
+.nitro
+.cache
+dist
+
+# 日志
+*.log
+
+# 编辑器 / 系统
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json

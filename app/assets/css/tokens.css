@@ -1,0 +1,141 @@
+/*
+ * 设计 token —— 对应 plan.md §9.2 视觉系统
+ *
+ * 配色：深色夜间主题为主，单一强调色（琥珀 amber）承载交互；
+ *       语义色只有"成功 / 警告 / 危险"三种，且只在语义处出现，不做装饰。
+ * 层级：1px 边框 + 背景色差，阴影极淡（只有一处，见 --shadow-raised）。
+ * 动效：只有 150–180 ms 的 ease-out；全局可关闭（prefers-reduced-motion）。
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- 背景层级（越靠上越亮一档，层级靠色差而不是阴影） ---- */
+  --bg-base: #0d1013;
+  --bg-sunken: #0a0c0e;
+  --bg-raised: #14181c;
+  --bg-raised-hover: #181d22;
+  --bg-inset: #101417;
+
+  /* ---- 1px 边框层级 ---- */
+  --line-faint: #1c2228;
+  --line: #262e36;
+  --line-strong: #38434e;
+
+  /* ---- 文字（对 --bg-base 与 --bg-raised 均 ≥ 4.5:1） ---- */
+  --text-primary: #e6eaee; /* 15.2:1 */
+  --text-secondary: #a3adb8; /* 7.4:1 */
+  --text-muted: #8b95a0; /* 5.6:1 */
+
+  /* ---- 单一强调色：琥珀。用于链接、焦点环、主按钮、当前状态 ---- */
+  --accent: #f5a524;
+  --accent-hover: #ffb845;
+  --accent-press: #d98c12;
+  --accent-ink: #171104; /* 强调色底上的文字 */
+  --accent-wash: rgba(245, 165, 36, 0.1);
+  --accent-line: rgba(245, 165, 36, 0.42);
+
+  /* ---- 语义色：只在"成功 / 警告 / 危险"语义处使用 ---- */
+  --ok: #5fbf8c;
+  --warn: #e0a03a;
+  --danger: #e06a5d;
+
+  /* ---- 圆角：卡片 12px，控件随尺寸递减 ---- */
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+
+  /* ---- 间距（8 的倍数，4 为半格） ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 136px;
+
+  /* ---- 排版：系统无衬线栈，可变字重，无任何在线字体 ---- */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei',
+    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', Menlo,
+    'Liberation Mono', monospace;
+
+  --content-max: 1120px;
+  --measure: 62ch;
+
+  /* ---- 动效 ---- */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+
+  /* ---- 唯一一处阴影：主视觉面板轻微抬起 ---- */
+  --shadow-raised: 0 18px 60px -32px rgba(0, 0, 0, 0.9);
+}
+
+/* 日间主题：同一套 token 结构，只换值（§9.2 要求深色为主 + 浅色可切换） */
+@media (prefers-color-scheme: light) {
+  :root[data-theme='auto'] {
+    color-scheme: light;
+
+    --bg-base: #f4f2ee;
+    --bg-sunken: #eae7e1;
+    --bg-raised: #fbfaf8;
+    --bg-raised-hover: #ffffff;
+    --bg-inset: #efece7;
+
+    --line-faint: #e2ded6;
+    --line: #d3cec4;
+    --line-strong: #b3ada1;
+
+    --text-primary: #16191c;
+    --text-secondary: #454c53;
+    --text-muted: #5c636b;
+
+    --accent: #a35a00;
+    --accent-hover: #8a4c00;
+    --accent-press: #6f3d00;
+    --accent-ink: #fffaf2;
+    --accent-wash: rgba(163, 90, 0, 0.09);
+    --accent-line: rgba(163, 90, 0, 0.38);
+
+    --ok: #2f7d55;
+    --warn: #8a5b00;
+    --danger: #a8332a;
+
+    --shadow-raised: 0 18px 40px -34px rgba(20, 18, 14, 0.55);
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-base: #f4f2ee;
+  --bg-sunken: #eae7e1;
+  --bg-raised: #fbfaf8;
+  --bg-raised-hover: #ffffff;
+  --bg-inset: #efece7;
+
+  --line-faint: #e2ded6;
+  --line: #d3cec4;
+  --line-strong: #b3ada1;
+
+  --text-primary: #16191c;
+  --text-secondary: #454c53;
+  --text-muted: #5c636b;
+
+  --accent: #a35a00;
+  --accent-hover: #8a4c00;
+  --accent-press: #6f3d00;
+  --accent-ink: #fffaf2;
+  --accent-wash: rgba(163, 90, 0, 0.09);
+  --accent-line: rgba(163, 90, 0, 0.38);
+
+  --ok: #2f7d55;
+  --warn: #8a5b00;
+  --danger: #a8332a;
+
+  --shadow-raised: 0 18px 40px -34px rgba(20, 18, 14, 0.55);
+}

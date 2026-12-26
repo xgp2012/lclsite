@@ -1,0 +1,23 @@
+{
+  "name": "lcl-website",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.24.0",
+  "scripts": {
+    "dev": "node node_modules/nuxt/bin/nuxt.mjs dev",
+    "build": "node node_modules/nuxt/bin/nuxt.mjs build",
+    "generate": "node node_modules/nuxt/bin/nuxt.mjs generate",
+    "preview": "node scripts/serve.mjs 4319",
+    "postinstall": "node node_modules/nuxt/bin/nuxt.mjs prepare",
+    "verify:copy": "node scripts/spec-check.mjs",
+    "verify:telemetry": "node scripts/zero-telemetry-check.mjs",
+    "verify": "node scripts/spec-check.mjs && node scripts/zero-telemetry-check.mjs"
+  },
+  "dependencies": {
+    "nuxt": "4.7.1",
+    "vue": "^3.5.22"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
